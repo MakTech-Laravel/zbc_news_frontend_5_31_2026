@@ -3,7 +3,7 @@ import { useCookieConsent } from "@/context/CookieConsentProvider";
 import { useSiteSettings } from "@/context/SiteSettingsProvider";
 import { cn } from "@/lib/utils";
 import { trackAdEvent } from "@/lib/adTracking";
-import { loadAdSenseScript, pushAdSenseUnit } from "@/lib/adsense";
+import { ADSENSE_PUBLISHER_ID, loadAdSenseScript, pushAdSenseUnit } from "@/lib/adsense";
 import { buildManualAdSrcDoc, hasManualAdHtml } from "@/lib/manualAdHtml";
 import { resolveMediaUrl } from "@/lib/mediaUrl";
 import { fetchPublicAdSlots, type PublicAdSlot } from "@/services/frontend/ads";
@@ -70,8 +70,11 @@ export function AdUnit({ variant = "banner", slotKey, className }: AdUnitProps) 
     void trackAdEvent(slotKey, "impression");
   }, [slot, slotKey, allowAdvertising]);
 
+  // Admin-saved Publisher ID wins; the site's own AdSense account is the default.
   const clientId =
-    settings.googleAdsenseClient.trim() || (slot?.google_ad_client?.trim() ?? "");
+    settings.googleAdsenseClient.trim() ||
+    (slot?.google_ad_client?.trim() ?? "") ||
+    ADSENSE_PUBLISHER_ID;
   const adSlotId = slot?.google_ad_slot?.trim() ?? "";
   const isGoogle =
     consentReady &&

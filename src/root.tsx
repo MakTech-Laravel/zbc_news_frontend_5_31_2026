@@ -17,6 +17,7 @@ import { ErrorBoundary as AppErrorBoundary } from "@/components/error/ErrorBound
 import { AuthenticatedNotificationsProvider } from "@/contexts/AuthenticatedNotificationsProvider";
 import { CookieConsentProvider } from "@/context/CookieConsentProvider";
 import { SiteSettingsProvider } from "@/context/SiteSettingsProvider";
+import { ADSENSE_PUBLISHER_ID } from "@/lib/adsense";
 import { queryClient } from "@/lib/queryClient";
 
 export const links: LinksFunction = () => [{ rel: "stylesheet", href: stylesheet }];
@@ -34,6 +35,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <meta charSet="UTF-8" />
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="google-adsense-account" content={ADSENSE_PUBLISHER_ID} />
         <Meta />
         <Links />
       </head>
