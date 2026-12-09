@@ -1,5 +1,12 @@
 const SCRIPT_ID_PREFIX = "zbc-adsense-";
 
+/**
+ * Publisher ID of the site's AdSense account. Rendered server-side as the
+ * `google-adsense-account` meta tag so Google's crawler can verify site
+ * ownership without needing cookie consent or JavaScript.
+ */
+export const ADSENSE_PUBLISHER_ID = "ca-pub-1445858169788263";
+
 declare global {
   interface Window {
     adsbygoogle?: Record<string, unknown>[];

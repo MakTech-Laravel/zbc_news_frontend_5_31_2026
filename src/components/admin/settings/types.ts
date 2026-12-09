@@ -1,5 +1,6 @@
 export const SETTINGS_TABS = [
   { id: "general", label: "General" },
+  { id: "contact_social", label: "Contact & Social" },
   { id: "seo", label: "SEO" },
   { id: "writing", label: "Writing" },
   { id: "reading", label: "Reading" },
@@ -42,6 +43,17 @@ export type AdminSettingsForm = {
   mailchimpListId: string;
   disqusShortname: string;
   slackWebhookUrl: string;
+  socialFacebookUrl: string;
+  socialXUrl: string;
+  socialLinkedinUrl: string;
+  socialTiktokUrl: string;
+  socialInstagramUrl: string;
+  contactGeneralEmail: string;
+  contactPressEmail: string;
+  contactAdvertisingEmail: string;
+  contactCorrectionsEmail: string;
+  contactOfficeAddress: string;
+  contactOfficeMapsUrl: string;
 };
 
 export const DEFAULT_ADMIN_SETTINGS: AdminSettingsForm = {
@@ -77,6 +89,17 @@ export const DEFAULT_ADMIN_SETTINGS: AdminSettingsForm = {
   mailchimpListId: "",
   disqusShortname: "",
   slackWebhookUrl: "",
+  socialFacebookUrl: "",
+  socialXUrl: "",
+  socialLinkedinUrl: "",
+  socialTiktokUrl: "",
+  socialInstagramUrl: "",
+  contactGeneralEmail: "",
+  contactPressEmail: "",
+  contactAdvertisingEmail: "",
+  contactCorrectionsEmail: "",
+  contactOfficeAddress: "",
+  contactOfficeMapsUrl: "",
 };
 
 export const HEADER_LAYOUT_OPTIONS = [
