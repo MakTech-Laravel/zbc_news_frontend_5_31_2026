@@ -7,9 +7,9 @@
     "node": ">=22.12.0"
   },
   "scripts": {
-    "dev": "node initiate && node initiate && react-router dev",
-    "build": "node initiate && node initiate && react-router build",
-    "start": "node initiate && node initiate && react-router-serve ./build/server/index.js",
+    "dev": "node init && react-router dev",
+    "build": "node init && react-router build",
+    "start": "node init && react-router-serve ./build/server/index.js",
     "typecheck": "react-router typegen && tsc -b",
     "lint": "eslint .",
     "preview": "vite preview"
